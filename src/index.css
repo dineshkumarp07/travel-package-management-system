@@ -1,0 +1,370 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 
+  Vehicle Rental Design System
+  ---------------------------
+  A professional, trustworthy travel rental aesthetic
+  Deep teal for reliability, warm amber for adventure
+*/
+
+@layer base {
+  html {
+    /* Global font size override - 80% of default */
+    font-size: 80%;
+    scroll-behavior: smooth;
+  }
+  
+  :root {
+    /* Core brand colors */
+    --background: 210 20% 98%;
+    --foreground: 200 25% 15%;
+    --card: 0 0% 100%;
+    --card-foreground: 200 25% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 200 25% 15%;
+
+    /* Deep teal - trust & reliability */
+    --primary: 175 60% 35%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Warm amber - adventure & energy */
+    --secondary: 38 92% 50%;
+    --secondary-foreground: 48 96% 89%;
+
+    /* Muted grays - professional */
+    --muted: 210 40% 98%;
+    --muted-foreground: 215 20% 65%;
+
+    /* Accent colors */
+    --accent: 210 40% 98%;
+    --accent-foreground: 215 20% 65%;
+
+    /* Destructive - alerts */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 20% 98%;
+
+    /* Border & ring */
+    --border: 215 20% 65%;
+    --ring: 215 20% 65%;
+
+    /* Custom gradients */
+    --gradient-start: 175 60% 35%;
+    --gradient-end: 145 64% 51%;
+
+    --radius: 0.75rem;
+
+    /* Extended vibrant palette */
+    --success: 142 76% 45%;
+    --success-foreground: 0 0% 100%;
+    
+    --warning: 45 93% 58%;
+    --warning-foreground: 0 0% 100%;
+
+    --info: 217 91% 60%;
+    --info-foreground: 0 0% 100%;
+
+    --purple: 262 83% 58%;
+    --purple-foreground: 0 0% 100%;
+
+    --pink: 330 81% 60%;
+    --pink-foreground: 0 0% 100%;
+
+    --blue: 217 91% 60%;
+    --blue-foreground: 0 0% 100%;
+
+    --indigo: 243 75% 59%;
+    --indigo-foreground: 0 0% 100%;
+
+    --cyan: 189 94% 43%;
+    --cyan-foreground: 0 0% 100%;
+
+    --emerald: 160 84% 39%;
+    --emerald-foreground: 0 0% 100%;
+
+    /* Vibrant gradients */
+    --gradient-hero: linear-gradient(90deg, #0e3a3b 0%, #1f6f78 45%, #3490dc 100%);
+    --gradient-warm: linear-gradient(135deg, hsl(25 95% 58%) 0%, hsl(330 81% 60%) 100%);
+    --gradient-hero-text: linear-gradient(90deg, hsl(25 95% 58%) 0%, hsl(9 100% 60%) 100%);
+    --gradient-cool: linear-gradient(135deg, hsl(217 91% 60%) 0%, hsl(262 83% 58%) 100%);
+    --gradient-success: linear-gradient(135deg, hsl(142 76% 45%) 0%, hsl(160 84% 39%) 100%);
+    --gradient-sunset: linear-gradient(135deg, hsl(330 81% 60%) 0%, hsl(25 95% 58%) 50%, hsl(45 93% 58%) 100%);
+    --gradient-ocean: linear-gradient(135deg, hsl(189 94% 43%) 0%, hsl(217 91% 60%) 50%, hsl(262 83% 58%) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(210 20% 98%) 100%);
+    --gradient-overlay: linear-gradient(180deg, hsla(200 25% 15% / 0.1) 0%, hsla(200 25% 15% / 0.6) 100%);
+
+    /* Colorful shadows */
+    --shadow-sm: 0 1px 2px hsla(200 25% 15% / 0.05);
+    --shadow-md: 0 4px 12px hsla(200 25% 15% / 0.08);
+    --shadow-lg: 0 12px 32px hsla(200 25% 15% / 0.12);
+    --shadow-glow: 0 0 40px hsla(175 60% 35% / 0.2);
+    --shadow-warm: 0 8px 24px hsla(25 95% 58% / 0.3);
+    --shadow-blue: 0 8px 24px hsla(217 91% 60% / 0.25);
+    --shadow-purple: 0 8px 24px hsla(262 83% 58% / 0.25);
+    --shadow-success: 0 8px 24px hsla(142 76% 45% / 0.25);
+
+    /* Typography */
+    --font-heading: 'Plus Jakarta Sans', sans-serif;
+    --font-body: 'Inter', sans-serif;
+
+    /* Sidebar (keeping defaults) */
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 200 25% 10%;
+    --foreground: 210 20% 95%;
+
+    --card: 200 25% 12%;
+    --card-foreground: 210 20% 95%;
+
+    --popover: 200 25% 12%;
+    --popover-foreground: 210 20% 95%;
+
+    --primary: 175 55% 45%;
+    --primary-foreground: 200 25% 10%;
+
+    --secondary: 35 90% 60%;
+    --secondary-foreground: 200 25% 10%;
+
+    --muted: 200 20% 18%;
+    --muted-foreground: 210 15% 60%;
+
+    --accent: 175 40% 18%;
+    --accent-foreground: 175 55% 70%;
+
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 200 20% 20%;
+    --input: 200 20% 20%;
+    --ring: 175 55% 45%;
+
+    /* Match the light theme hero gradient for consistent appearance */
+    --gradient-hero: linear-gradient(90deg, #0e3a3b 0%, #1f6f78 45%, #3490dc 100%);
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    @apply font-bold tracking-tight;
+  }
+}
+
+@layer components {
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  .gradient-warm {
+    background: var(--gradient-warm);
+  }
+
+  .gradient-cool {
+    background: var(--gradient-cool);
+  }
+
+  .gradient-success {
+    background: var(--gradient-success);
+  }
+
+  .gradient-sunset {
+    background: var(--gradient-sunset);
+  }
+
+  .gradient-ocean {
+    background: var(--gradient-ocean);
+  }
+
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .shadow-warm {
+    box-shadow: var(--shadow-warm);
+  }
+
+  .shadow-blue {
+    box-shadow: var(--shadow-blue);
+  }
+
+  .shadow-purple {
+    box-shadow: var(--shadow-purple);
+  }
+
+  .shadow-success {
+    box-shadow: var(--shadow-success);
+  }
+
+  .glass {
+    @apply bg-card/80 backdrop-blur-md border border-border/50;
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-hero-text);
+  }
+
+  .text-gradient-cool {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-cool);
+  }
+
+  .text-gradient-ocean {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-ocean);
+  }
+}
+
+@layer utilities {
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.6s ease-out forwards;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.4s ease-out forwards;
+  }
+
+  /* Force toast position to top-right */
+  [data-radix-toast-viewport] {
+    position: fixed !important;
+    top: 0 !important;
+    right: 0 !important;
+    transform: none !important;
+    bottom: auto !important;
+    left: auto !important;
+  }
+
+  /* Override Sonner toast position */
+  .toaster {
+    position: fixed !important;
+    top: 1rem !important;
+    right: 1rem !important;
+    bottom: auto !important;
+    left: auto !important;
+    transform: none !important;
+  }
+
+  /* Force all toast containers to top-right */
+  [data-sonner-toaster] {
+    position: fixed !important;
+    top: 1rem !important;
+    right: 1rem !important;
+    bottom: auto !important;
+    left: auto !important;
+    transform: none !important;
+  }
+
+  /* Target all possible toast containers */
+  div[class*="toast"] {
+    position: fixed !important;
+    top: 1rem !important;
+    right: 1rem !important;
+    bottom: auto !important;
+    left: auto !important;
+  }
+
+  /* Most specific override */
+  [data-radix-toast-viewport],
+  .radix-toast-viewport,
+  [data-viewport] {
+    position: fixed !important;
+    top: 1rem !important;
+    right: 1rem !important;
+    bottom: auto !important;
+    left: auto !important;
+    transform: none !important;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+
+  @keyframes slideUp {
+    from { 
+      opacity: 0; 
+      transform: translateY(30px); 
+    }
+    to { 
+      opacity: 1; 
+      transform: translateY(0); 
+    }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes scaleIn {
+    from { 
+      opacity: 0; 
+      transform: scale(0.95); 
+    }
+    to { 
+      opacity: 1; 
+      transform: scale(1); 
+    }
+  }
+
+  /* Toast progress animation */
+  @keyframes progress {
+    from {
+      width: 0%;
+    }
+    to {
+      width: 100%;
+    }
+  }
+
+  .progress-bar {
+    animation: progress 7s linear forwards; /* ← slow here */
+  }
+
+  .animate-progress {
+    animation: progress 2s ease-out forwards;
+  }
+}
